@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ClaudeCert.Api</RootNamespace>
+    <UserSecretsId>claudecert-dev-anthropic-secrets-001</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClaudeCert.Core\ClaudeCert.Core.csproj" />
+    <ProjectReference Include="..\ClaudeCert.Chapters\ClaudeCert.Chapters.csproj" />
+  </ItemGroup>
+
+</Project>

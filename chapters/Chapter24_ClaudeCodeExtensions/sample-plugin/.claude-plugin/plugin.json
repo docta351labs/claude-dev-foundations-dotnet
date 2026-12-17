@@ -1,0 +1,8 @@
+{
+  "name": "claudecert-audit-plugin",
+  "version": "1.2.0",
+  "description": "Plugin de ejemplo para el Capítulo 24 con Skills portables y hooks deterministas.",
+  "skills": [
+    "../sample-skill"
+  ]
+}

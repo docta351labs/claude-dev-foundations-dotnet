@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "analytics-local": {
+      "command": "dotnet",
+      "args": ["run", "--project", "./tools/AnalyticsMcpServer"]
+    },
+    "analytics-shared": {
+      "type": "http",
+      "url": "https://mcp.internal.example.com/analytics"
+    }
+  }
+}

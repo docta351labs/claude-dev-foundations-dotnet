@@ -1,0 +1,18 @@
+[
+  {
+    "promptId": "support-triage",
+    "activeVersion": "2.0.0",
+    "pinnedModelId": "claude-haiku-4-5-20251001",
+    "rollbackModelId": "claude-sonnet-4-6",
+    "consumers": [
+      "web-portal",
+      "email-worker",
+      "batch-nightly"
+    ],
+    "environmentOverrides": {
+      "dev": "effort=low,dryRunPreferred=true",
+      "staging": "effort=medium,evalGateRequired=true",
+      "prod": "effort=medium,pinStrict=true"
+    }
+  }
+]
