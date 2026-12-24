@@ -53,6 +53,9 @@ export function Sidebar({
           </div>
         </div>
         <p>{ui.sidebarSubtitle}</p>
+        <a className="exam-link" href="/exam.html">
+          {ui.practiceExam}
+        </a>
       </div>
 
       <input

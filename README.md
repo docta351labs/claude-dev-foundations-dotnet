@@ -69,6 +69,11 @@ npm install
 npm run dev
 ```
 
+### 4. Simulacro de examen (`http://localhost:5173/exam.html`)
+Página independiente con 70 preguntas en español e inglés: reparto por dominio según los pesos oficiales, 120 minutos y preguntas de una o dos respuestas. Al entregar muestra la puntuación, el resultado por dominio y la explicación de cada pregunta. Solo necesita el frontend: ni backend ni API Key.
+
+El banco está en [`frontend/src/exam/questions/`](frontend/src/exam/questions/). Las opciones correctas se escriben siempre primero; la UI las baraja en cada intento.
+
 ---
 
 ## Índice de los 25 capítulos y 8 dominios

@@ -26,6 +26,7 @@ export const DOMAIN_NAMES_BY_LANG: Record<Language, Record<number, string>> = {
 export interface UiStrings {
   pageTitle: string;
   sidebarSubtitle: string;
+  practiceExam: string;
   searchPlaceholder: string;
   languageToggleLabel: string;
   domainShortPrefix: string;
@@ -85,6 +86,7 @@ export const UI_TEXT: Record<Language, UiStrings> = {
   es: {
     pageTitle: "ClaudeCert-Dev · Laboratorio CCDV-F (.NET 8 + Anthropic C# SDK)",
     sidebarSubtitle: "25 capítulos · 8 dominios · C# SDK + .NET 8",
+    practiceExam: "Simulacro de examen (70 preguntas)",
     searchPlaceholder: "Buscar capítulo, skill o concepto...",
     languageToggleLabel: "Seleccionar idioma",
     domainShortPrefix: "D",
@@ -142,6 +144,7 @@ export const UI_TEXT: Record<Language, UiStrings> = {
   en: {
     pageTitle: "ClaudeCert-Dev · CCDV-F Lab (.NET 8 + Anthropic C# SDK)",
     sidebarSubtitle: "25 chapters · 8 domains · C# SDK + .NET 8",
+    practiceExam: "Practice exam (70 questions)",
     searchPlaceholder: "Search chapter, skill, or concept...",
     languageToggleLabel: "Select language",
     domainShortPrefix: "D",

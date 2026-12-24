@@ -69,6 +69,11 @@ npm install
 npm run dev
 ```
 
+### 4. Practice exam (`http://localhost:5173/exam.html`)
+A standalone page with 70 questions in Spanish and English: split by domain according to the official weights, 120 minutes, and questions with one or two answers. On submission it shows the score, the results by domain, and an explanation for every question. It only needs the frontend: no backend and no API key.
+
+The question bank is in [`frontend/src/exam/questions/`](frontend/src/exam/questions/). Correct options are always written first; the UI shuffles them on each attempt.
+
 ---
 
 ## Index of All 25 Chapters & 8 Exam Domains

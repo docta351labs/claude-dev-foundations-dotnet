@@ -102,6 +102,22 @@ body {
   color: var(--muted);
 }
 
+.exam-link {
+  display: block;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.exam-link:hover {
+  background: var(--accent-soft);
+}
+
 .search-input {
   width: 100%;
   padding: 8px 10px;
