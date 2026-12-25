@@ -105,8 +105,7 @@ public class SdkProbeTests(ITestOutputHelper output)
             }
         }
 
-        var outPath = @"C:\Users\Usuario\.gemini\antigravity\brain\db3d829a-98d9-45b3-834a-cefd6858ca76\scratch\sdk_api.txt";
-        Directory.CreateDirectory(Path.GetDirectoryName(outPath)!);
+        var outPath = Path.Combine(AppContext.BaseDirectory, "sdk_api.txt");
         File.WriteAllText(outPath, sb.ToString());
         output.WriteLine($"Wrote {sb.Length} chars to {outPath}");
     }
