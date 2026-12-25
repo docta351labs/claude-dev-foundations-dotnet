@@ -9,7 +9,7 @@ import {
   streamChapter3
 } from "../api/client";
 import { CHAPTERS_EN } from "../i18n/chaptersEn";
-import { CHAPTER_SUBTITLES } from "../i18n/chapterSubtitles";
+import { getChapterHeading } from "../i18n/chapterTitles";
 import type { Language } from "../i18n/types";
 import { DOMAIN_NAMES_BY_LANG, UI_TEXT } from "../i18n/ui";
 import { ApiKeyBanner } from "./ApiKeyBanner";
@@ -117,8 +117,7 @@ export function ChapterLab({ lang, detail, loading, completed, onCompletedChange
   const { metadata } = detail;
   const enData = CHAPTERS_EN[metadata.number];
 
-  const primaryTitle = lang === "en" ? metadata.title : metadata.spanishTitle;
-  const subtitle = CHAPTER_SUBTITLES[metadata.number]?.[lang];
+  const { title, subtitle } = getChapterHeading(metadata, lang);
   const localizedSummary = lang === "en" && enData ? enData.summary : metadata.summary;
   const localizedTakeaways = lang === "en" && enData ? enData.keyTakeaways : metadata.keyTakeaways;
   const localizedTraps = lang === "en" && enData ? enData.examTraps : metadata.examTraps;
@@ -182,7 +181,7 @@ export function ChapterLab({ lang, detail, loading, completed, onCompletedChange
             {metadata.number}
           </span>
           <div className="chapter-heading">
-            <h2>{primaryTitle}</h2>
+            <h2>{title}</h2>
             {subtitle && <p className="secondary-title">{subtitle}</p>}
           </div>
           <label className="complete-toggle">

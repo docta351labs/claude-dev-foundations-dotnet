@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ChapterMetadata, DomainSummary } from "../api/client";
 import { CHAPTERS_EN } from "../i18n/chaptersEn";
+import { getChapterHeading } from "../i18n/chapterTitles";
 import type { Language } from "../i18n/types";
 import { DOMAIN_NAMES_BY_LANG, UI_TEXT } from "../i18n/ui";
 
@@ -116,7 +117,10 @@ export function Sidebar({
             .filter((c) => {
               if (!q) return true;
               const enSummary = CHAPTERS_EN[c.number]?.summary ?? "";
+              const heading = getChapterHeading(c, lang);
               return (
+                heading.title.toLowerCase().includes(q) ||
+                heading.subtitle?.toLowerCase().includes(q) ||
                 c.spanishTitle.toLowerCase().includes(q) ||
                 c.title.toLowerCase().includes(q) ||
                 c.summary.toLowerCase().includes(q) ||
@@ -151,7 +155,7 @@ export function Sidebar({
                   <span className={`bubble ${completed.includes(ch.number) ? "filled" : ""}`}>
                     {ch.number}
                   </span>
-                  <span>{lang === "en" ? ch.title : ch.spanishTitle}</span>
+                  <span>{getChapterHeading(ch, lang).title}</span>
                   {completed.includes(ch.number) && (
                     <span
                       className="ch-done"

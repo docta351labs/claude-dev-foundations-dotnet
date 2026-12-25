@@ -1,4 +1,4 @@
-# Capítulo 3: Messages, Streaming, Batches: Who Is Waiting Decides
+# Capítulo 3: Mensajes, streaming y lotes: decide quién está esperando
 
 - **Dominio 2 — Applications and Integration (20%)** · Skill `2.1 Messages API Mechanics`
 

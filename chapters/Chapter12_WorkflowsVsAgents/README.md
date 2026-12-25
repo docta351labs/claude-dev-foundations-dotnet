@@ -1,4 +1,4 @@
-# Capítulo 12: Known Steps Take a Chain; Unknown Ones an Agent
+# Capítulo 12: Si conoces los pasos, una cadena; si no, un agente
 
 - **Dominio 1 — Agents and Workflows (17%)** · Skills `1.1 Architecture and Runtime Selection`, `1.3 Agent Pattern Diagnosis`
 

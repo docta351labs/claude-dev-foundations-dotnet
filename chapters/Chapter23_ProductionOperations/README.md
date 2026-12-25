@@ -1,4 +1,4 @@
-# Capítulo 23: Operación en Producción (`2.3` apoyo)
+# Capítulo 23: Operarlo después del lanzamiento (`2.3` apoyo)
 
 - **Dominio 2**: Applications and Integration (`20%`)
 - **Soporte para Skill**: `2.3 Configuration and SDLC Integration`

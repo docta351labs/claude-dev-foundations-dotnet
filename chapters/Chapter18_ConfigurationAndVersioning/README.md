@@ -1,4 +1,4 @@
-# Capítulo 18: Configuración, Versiones e Integración SDLC (`2.3`)
+# Capítulo 18: Configuración, versiones e integración con el SDLC (`2.3`)
 
 - **Dominio 2**: Applications and Integration (`20%`)
 - **Skill**: `2.3 Configuration and SDLC Integration`

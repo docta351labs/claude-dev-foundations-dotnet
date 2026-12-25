@@ -1,4 +1,4 @@
-# Capítulo 14: Permission Modes and Where the Human Gate Goes
+# Capítulo 14: Modos de permiso y dónde colocar la puerta humana
 
 - **Dominio 3 — Claude Code (8%)** · Skill `3.1 Claude Code Operation`
 

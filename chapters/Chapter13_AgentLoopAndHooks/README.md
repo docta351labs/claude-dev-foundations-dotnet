@@ -1,4 +1,4 @@
-# Capítulo 13: The Loop, the Harness, and What You Stop Owning
+# Capítulo 13: El bucle, el harness y lo que deja de ser responsabilidad tuya
 
 - **Dominio 1 — Agents and Workflows (17%)** · Skill `1.2 Agent SDK Construction and Hooks`
 

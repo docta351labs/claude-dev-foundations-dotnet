@@ -1,4 +1,4 @@
-# Capítulo 11: Four Mechanisms, Decided by What Must Execute
+# Capítulo 11: Cuatro mecanismos, según lo que deba ejecutarse
 
 - **Dominio 8 — Tools and MCP (10%)** · Skill `8.3 Capability Mechanism Selection`
 

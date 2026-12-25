@@ -1,4 +1,4 @@
-# Capítulo 4: A Model Choice Is Three Numbers You Were Not Given
+# Capítulo 4: Elegir un modelo son tres números que no te dieron
 
 - **Dominio 5 — Model Selection and Optimization (12%)** · Skill `5.2 Model Tier Selection and Release Planning`
 

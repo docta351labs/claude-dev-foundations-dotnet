@@ -1,4 +1,4 @@
-# Capítulo 15: The Constraints Nobody States Decide the Design
+# Capítulo 15: Las restricciones que nadie menciona deciden el diseño
 
 - **Dominio 1 — Agents and Workflows (17%)** · Skill `1.1 Architecture and Runtime Selection (supporting)`
 

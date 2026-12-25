@@ -1,4 +1,4 @@
-# Capítulo 5: Instruction Placement Is a Trust Decision
+# Capítulo 5: Dónde colocas una instrucción es una decisión de confianza
 
 - **Dominio 6 — Prompt and Context Engineering (15%)** · Skill `6.2 Prompt Revision`
 

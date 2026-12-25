@@ -1,4 +1,4 @@
-# Capítulo 9: The Description Is the Input, Not the Documentation
+# Capítulo 9: La descripción es la entrada, no la documentación
 
 - **Dominio 8 — Tools and MCP (10%)** · Skill `8.1 Tool Design and Response Shaping`
 

@@ -1,4 +1,4 @@
-# Capítulo 17: Ingeniería sobre una Dependencia Probabilística (`2.3`, `2.4` apoyo)
+# Capítulo 17: Construir sobre una dependencia con forma de modelo (`2.3`, `2.4` apoyo)
 
 - **Dominio 2**: Applications and Integration (`20%`)
 - **Soporte para Skills**: `2.3` y `2.4`

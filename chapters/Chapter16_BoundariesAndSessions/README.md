@@ -1,4 +1,4 @@
-# Capítulo 16: Las 5 Fronteras de la Aplicación (`2.2`)
+# Capítulo 16: Las cinco fronteras que cruza tu aplicación (`2.2`)
 
 - **Dominio 2**: Applications and Integration (`20%`)
 - **Skill**: `2.2 Application Boundary and Surface Behavior`

@@ -1,4 +1,4 @@
-# Capítulo 22: Seguridad de Claves API y Credenciales (`7.3`)
+# Capítulo 22: Manejo de claves API y credenciales (`7.3`)
 
 - **Dominio 7**: Security and Safety (`8%`)
 - **Skill**: `7.3 API Key and Credential Handling`

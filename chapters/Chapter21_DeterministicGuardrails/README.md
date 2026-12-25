@@ -1,4 +1,4 @@
-# Capítulo 21: Guardrails Deterministas y Mínimo Privilegio (`7.2`)
+# Capítulo 21: Guardrails deterministas y mínimo privilegio (`7.2`)
 
 - **Dominio 7**: Security and Safety (`8%`)
 - **Skill**: `7.2 Deterministic Guardrails and Least Privilege`

@@ -1,4 +1,4 @@
-# Capítulo 6: Schema-Valid Is Not the Same as Correct
+# Capítulo 6: Que cumpla el esquema no significa que sea correcto
 
 - **Dominio 6 — Prompt and Context Engineering (15%)** · Skill `6.3 Structured Output and Defensive Parsing`
 

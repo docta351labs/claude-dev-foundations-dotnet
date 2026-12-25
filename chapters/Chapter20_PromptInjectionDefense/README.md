@@ -1,4 +1,4 @@
-# Capítulo 20: Defensa contra Prompt Injection y Jailbreak (`7.1`)
+# Capítulo 20: Defensa contra prompt injection y jailbreaks (`7.1`)
 
 - **Dominio 7**: Security and Safety (`8%`)
 - **Skill**: `7.1 Prompt Injection and Jailbreak Defense`

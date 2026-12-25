@@ -1,4 +1,4 @@
-# Capítulo 25: Grounding y Source Citation (`6.4`)
+# Capítulo 25: Grounding y citación de fuentes (`6.4`)
 
 - **Dominio 6**: Prompt and Context Engineering (`15%`)
 - **Skill**: `6.4 Grounding and Source Citation`

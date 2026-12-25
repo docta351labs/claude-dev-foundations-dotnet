@@ -1,4 +1,4 @@
-# Capítulo 2: Four Parts to Every Call, and Three Places It Breaks
+# Capítulo 2: Cuatro partes en cada llamada y tres puntos donde se rompe
 
 - **Dominio 2 — Applications and Integration (20%)** · Skill `2.4 Integration Resilience`
 

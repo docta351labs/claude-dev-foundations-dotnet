@@ -1,4 +1,4 @@
-# Capítulo 24: Extensiones de Claude Code (`3.2`)
+# Capítulo 24: Cómo extender Claude Code (`3.2`)
 
 - **Dominio 3**: Claude Code (`8%`)
 - **Skill**: `3.2 Claude Code Customization and Extension`

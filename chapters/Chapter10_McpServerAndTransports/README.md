@@ -1,4 +1,4 @@
-# Capítulo 10: One Server, Many Clients, Transport by Locality
+# Capítulo 10: Un servidor, muchos clientes y el transporte según la localidad
 
 - **Dominio 8 — Tools and MCP (10%)** · Skill `8.2 MCP Server Development and Integration`
 

@@ -1,4 +1,4 @@
-# Capítulo 1: What This Exam Tests That an Interview Does Not
+# Capítulo 1: Lo que evalúa este examen y una entrevista no
 
 - **Dominio 5 — Model Selection and Optimization (12%)** · Skill `5.1 Generation Mechanics and Model Options`
 

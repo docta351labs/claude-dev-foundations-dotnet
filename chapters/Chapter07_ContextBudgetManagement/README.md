@@ -1,4 +1,4 @@
-# Capítulo 7: The Window Is a Budget, and Everything Competes
+# Capítulo 7: La ventana es un presupuesto y todo compite por él
 
 - **Dominio 6 — Prompt and Context Engineering (15%)** · Skill `6.1 Context Management for Long-Running Sessions`
 

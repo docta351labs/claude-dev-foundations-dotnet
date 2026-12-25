@@ -1,4 +1,4 @@
-# Capítulo 19: Evaluación, Testing, Diagnóstico y Trazas (`4.1`, `4.2`)
+# Capítulo 19: Evaluación, pruebas y trazas (`4.1`, `4.2`)
 
 - **Dominio 4**: Evaluation, Testing, and Debugging (`10%`)
 - **Skills**: `4.1 Evaluation Design` y `4.2 Failure-Mode Diagnosis`

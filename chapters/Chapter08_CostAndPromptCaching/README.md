@@ -1,4 +1,4 @@
-# Capítulo 8: Cost Follows What You Resend, Not What You Ask
+# Capítulo 8: El costo depende de lo que reenvías, no de lo que preguntas
 
 - **Dominio 5 — Model Selection and Optimization (12%)** · Skill `5.3 Cost Diagnosis and Optimization`
 
