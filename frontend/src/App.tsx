@@ -11,6 +11,7 @@ import {
 import { ApiKeyBanner } from "./components/ApiKeyBanner";
 import { ChapterLab } from "./components/ChapterLab";
 import { Sidebar } from "./components/Sidebar";
+import { loadCompletedChapters, saveCompletedChapters } from "./completedChapters";
 import type { Language } from "./i18n/types";
 import { UI_TEXT } from "./i18n/ui";
 
@@ -36,6 +37,16 @@ export default function App() {
   const [detail, setDetail] = useState<ChapterDetailResponse | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [search, setSearch] = useState("");
+  const [completed, setCompleted] = useState<number[]>(loadCompletedChapters);
+
+  useEffect(() => saveCompletedChapters(completed), [completed]);
+
+  function setChapterCompleted(chapterNumber: number, done: boolean) {
+    setCompleted((prev) => {
+      const others = prev.filter((n) => n !== chapterNumber);
+      return done ? [...others, chapterNumber] : others;
+    });
+  }
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -87,6 +98,7 @@ export default function App() {
         domains={domains}
         chapters={chapters}
         selectedNumber={selectedNumber}
+        completed={completed}
         search={search}
         onSearchChange={setSearch}
         onSelectChapter={setSelectedNumber}
@@ -98,6 +110,8 @@ export default function App() {
           lang={lang}
           detail={detail}
           loading={loadingDetail}
+          completed={completed}
+          onCompletedChange={setChapterCompleted}
           apiKeyConfigured={Boolean(apiKeyStatus?.isConfigured)}
         />
       </main>

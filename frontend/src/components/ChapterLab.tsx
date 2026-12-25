@@ -16,6 +16,8 @@ interface Props {
   lang: Language;
   detail: ChapterDetailResponse | null;
   loading: boolean;
+  completed: number[];
+  onCompletedChange: (chapterNumber: number, done: boolean) => void;
   apiKeyConfigured: boolean;
 }
 
@@ -45,7 +47,14 @@ function orderAndFilterFiles(files: ChapterFileInfo[], lang: Language): ChapterF
   });
 }
 
-export function ChapterLab({ lang, detail, loading, apiKeyConfigured }: Props) {
+export function ChapterLab({
+  lang,
+  detail,
+  loading,
+  completed,
+  onCompletedChange,
+  apiKeyConfigured
+}: Props) {
   const [selectedTabKey, setSelectedTabKey] = useState<string>("");
   const [selectedMdTabKey, setSelectedMdTabKey] = useState<string>("__readme__");
   const [prompt, setPrompt] = useState("");
@@ -170,7 +179,7 @@ export function ChapterLab({ lang, detail, loading, apiKeyConfigured }: Props) {
     <div>
       <section className="card">
         <div className="chapter-header">
-          <div>
+          <div className="chapter-heading">
             <div className="badge-row">
               <span className="badge accent">{ui.chapterBadge(metadata.number)}</span>
               <span className="badge">
@@ -181,6 +190,14 @@ export function ChapterLab({ lang, detail, loading, apiKeyConfigured }: Props) {
             <h2>{primaryTitle}</h2>
             <div style={{ fontSize: "0.85rem", color: "var(--muted)" }}>{secondaryTitle}</div>
           </div>
+          <label className="complete-toggle">
+            <input
+              type="checkbox"
+              checked={completed.includes(metadata.number)}
+              onChange={(e) => onCompletedChange(metadata.number, e.target.checked)}
+            />
+            {UI_TEXT[lang].completedLabel}
+          </label>
         </div>
 
         <p style={{ marginTop: 12 }}>{localizedSummary}</p>

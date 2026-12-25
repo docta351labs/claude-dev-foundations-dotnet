@@ -27,6 +27,8 @@ export interface UiStrings {
   pageTitle: string;
   sidebarSubtitle: string;
   practiceExam: string;
+  completedLabel: string;
+  completedCount: (done: number, total: number) => string;
   searchPlaceholder: string;
   languageToggleLabel: string;
   domainShortPrefix: string;
@@ -87,6 +89,8 @@ export const UI_TEXT: Record<Language, UiStrings> = {
     pageTitle: "ClaudeCert-Dev · Laboratorio CCDV-F (.NET 8 + Anthropic C# SDK)",
     sidebarSubtitle: "25 capítulos · 8 dominios · C# SDK + .NET 8",
     practiceExam: "Simulacro de examen (70 preguntas)",
+    completedLabel: "Completado",
+    completedCount: (done, total) => `${done} de ${total} capítulos completados`,
     searchPlaceholder: "Buscar capítulo, skill o concepto...",
     languageToggleLabel: "Seleccionar idioma",
     domainShortPrefix: "D",
@@ -145,6 +149,8 @@ export const UI_TEXT: Record<Language, UiStrings> = {
     pageTitle: "ClaudeCert-Dev · CCDV-F Lab (.NET 8 + Anthropic C# SDK)",
     sidebarSubtitle: "25 chapters · 8 domains · C# SDK + .NET 8",
     practiceExam: "Practice exam (70 questions)",
+    completedLabel: "Completed",
+    completedCount: (done, total) => `${done} of ${total} chapters completed`,
     searchPlaceholder: "Search chapter, skill, or concept...",
     languageToggleLabel: "Select language",
     domainShortPrefix: "D",

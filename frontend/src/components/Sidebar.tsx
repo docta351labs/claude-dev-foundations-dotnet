@@ -9,6 +9,7 @@ interface Props {
   domains: DomainSummary[];
   chapters: ChapterMetadata[];
   selectedNumber: number;
+  completed: number[];
   search: string;
   onSearchChange: (value: string) => void;
   onSelectChapter: (chapterNumber: number) => void;
@@ -20,6 +21,7 @@ export function Sidebar({
   domains,
   chapters,
   selectedNumber,
+  completed,
   search,
   onSearchChange,
   onSelectChapter
@@ -57,6 +59,12 @@ export function Sidebar({
           {ui.practiceExam}
         </a>
       </div>
+
+      {chapters.length > 0 && (
+        <p className="progress-summary">
+          {ui.completedCount(chapters.filter((c) => completed.includes(c.number)).length, chapters.length)}
+        </p>
+      )}
 
       <input
         className="search-input"
@@ -106,6 +114,11 @@ export function Sidebar({
               >
                 <span className="ch-num">#{String(ch.number).padStart(2, "0")}</span>
                 <span className="ch-title">{lang === "en" ? ch.title : ch.spanishTitle}</span>
+                {completed.includes(ch.number) && (
+                  <span className="ch-done" role="img" aria-label={ui.completedLabel} title={ui.completedLabel}>
+                    ✓
+                  </span>
+                )}
               </button>
             ))}
           </div>
