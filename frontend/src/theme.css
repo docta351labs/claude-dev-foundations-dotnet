@@ -1,0 +1,128 @@
+/* Shared visual language for the lab and the practice exam: an optical answer
+   sheet. Green is the printed form; graphite is whatever the reader has marked. */
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --tint: #e7f2ec;
+  --tint-strong: #d0e5da;
+  --print: #1d6a4a;
+  --line: #a8cbb9;
+  --graphite: #272b30;
+  --on-graphite: #ffffff;
+  --muted: #55615b;
+  --wrong: #ad2f28;
+  --wrong-tint: #fbeae8;
+  --display: "Archivo Variable", "Arial Narrow", Arial, sans-serif;
+  --body: "Atkinson Hyperlegible Next Variable", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Code", ui-monospace, Consolas, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18211d;
+    --tint: #212e28;
+    --tint-strong: #2f4339;
+    --print: #8fd0b0;
+    --line: #456152;
+    --graphite: #e9efeb;
+    --on-graphite: #18211d;
+    --muted: #a6b6ad;
+    --wrong: #f39b92;
+    --wrong-tint: #3b2624;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--graphite);
+  background: var(--paper);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-stretch: 88%;
+  font-weight: 720;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--print);
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+label:has(input) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--print);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--graphite);
+}
+
+/* The oval you fill in with a pencil. */
+.bubble {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.3em;
+  height: 1.6em;
+  border: 1.5px solid var(--print);
+  border-radius: 50%;
+  font-family: var(--display);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--print);
+  background: var(--paper);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.bubble.filled {
+  border-color: var(--graphite);
+  color: var(--on-graphite);
+  background: var(--graphite);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

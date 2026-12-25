@@ -8,7 +8,7 @@ import {
   fetchChapters,
   fetchHealth
 } from "./api/client";
-import { ApiKeyBanner } from "./components/ApiKeyBanner";
+import { BackendError } from "./components/ApiKeyBanner";
 import { ChapterLab } from "./components/ChapterLab";
 import { Sidebar } from "./components/Sidebar";
 import { loadCompletedChapters, saveCompletedChapters } from "./completedChapters";
@@ -105,14 +105,14 @@ export default function App() {
       />
 
       <main className="main-area">
-        <ApiKeyBanner lang={lang} status={apiKeyStatus} error={backendError} />
+        {backendError && <BackendError lang={lang} error={backendError} />}
         <ChapterLab
           lang={lang}
           detail={detail}
           loading={loadingDetail}
           completed={completed}
           onCompletedChange={setChapterCompleted}
-          apiKeyConfigured={Boolean(apiKeyStatus?.isConfigured)}
+          apiKeyStatus={apiKeyStatus}
         />
       </main>
     </div>

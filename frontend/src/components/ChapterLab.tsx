@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
+  type ApiKeyStatus,
   type ChapterDetailResponse,
   type ChapterFileInfo,
   type ChapterRunResponse,
@@ -10,6 +11,7 @@ import {
 import { CHAPTERS_EN } from "../i18n/chaptersEn";
 import type { Language } from "../i18n/types";
 import { DOMAIN_NAMES_BY_LANG, UI_TEXT } from "../i18n/ui";
+import { ApiKeyBanner } from "./ApiKeyBanner";
 import { MarkdownPreview } from "./MarkdownPreview";
 
 interface Props {
@@ -18,7 +20,7 @@ interface Props {
   loading: boolean;
   completed: number[];
   onCompletedChange: (chapterNumber: number, done: boolean) => void;
-  apiKeyConfigured: boolean;
+  apiKeyStatus: ApiKeyStatus | null;
 }
 
 function isEnglishReadme(fileName: string): boolean {
@@ -47,14 +49,8 @@ function orderAndFilterFiles(files: ChapterFileInfo[], lang: Language): ChapterF
   });
 }
 
-export function ChapterLab({
-  lang,
-  detail,
-  loading,
-  completed,
-  onCompletedChange,
-  apiKeyConfigured
-}: Props) {
+export function ChapterLab({ lang, detail, loading, completed, onCompletedChange, apiKeyStatus }: Props) {
+  const apiKeyConfigured = Boolean(apiKeyStatus?.isConfigured);
   const [selectedTabKey, setSelectedTabKey] = useState<string>("");
   const [selectedMdTabKey, setSelectedMdTabKey] = useState<string>("__readme__");
   const [prompt, setPrompt] = useState("");
@@ -68,10 +64,7 @@ export function ChapterLab({
 
   const ui = UI_TEXT[lang].chapterLab;
 
-  const visibleFiles = useMemo(
-    () => (detail ? orderAndFilterFiles(detail.files, lang) : []),
-    [detail, lang]
-  );
+  const visibleFiles = useMemo(() => (detail ? orderAndFilterFiles(detail.files, lang) : []), [detail, lang]);
 
   const markdownFiles = useMemo(() => {
     const mds = visibleFiles.filter(
@@ -117,7 +110,7 @@ export function ChapterLab({
   }, [lang, detail]);
 
   if (loading || !detail) {
-    return <div className="card">{ui.loading}</div>;
+    return <p>{ui.loading}</p>;
   }
 
   const { metadata } = detail;
@@ -130,8 +123,9 @@ export function ChapterLab({
   const localizedTraps = lang === "en" && enData ? enData.examTraps : metadata.examTraps;
   const localizedDomainName = DOMAIN_NAMES_BY_LANG[lang][metadata.domainNumber] ?? metadata.domainName;
 
-  const activeFile =
-    visibleFiles.find((f) => getTabKey(f.fileName) === selectedTabKey) ?? visibleFiles[0];
+  const isCompleted = completed.includes(metadata.number);
+
+  const activeFile = visibleFiles.find((f) => getTabKey(f.fileName) === selectedTabKey) ?? visibleFiles[0];
 
   const activeMdFile =
     markdownFiles.find((f) => getTabKey(f.fileName) === selectedMdTabKey) ?? markdownFiles[0];
@@ -177,103 +171,94 @@ export function ChapterLab({
 
   return (
     <div>
-      <section className="card">
+      <header>
         <div className="chapter-header">
+          <span
+            className={`bubble ${isCompleted ? "filled" : ""}`}
+            role="img"
+            aria-label={ui.chapterBadge(metadata.number)}
+          >
+            {metadata.number}
+          </span>
           <div className="chapter-heading">
-            <div className="badge-row">
-              <span className="badge accent">{ui.chapterBadge(metadata.number)}</span>
-              <span className="badge">
-                {ui.domainBadge(metadata.domainNumber, localizedDomainName, metadata.domainWeightPercent)}
-              </span>
-              <span className="badge">{ui.folderBadge(metadata.folderName)}</span>
-            </div>
             <h2>{primaryTitle}</h2>
-            <div style={{ fontSize: "0.85rem", color: "var(--muted)" }}>{secondaryTitle}</div>
+            <p className="secondary-title">{secondaryTitle}</p>
           </div>
           <label className="complete-toggle">
             <input
               type="checkbox"
-              checked={completed.includes(metadata.number)}
+              checked={isCompleted}
               onChange={(e) => onCompletedChange(metadata.number, e.target.checked)}
             />
             {UI_TEXT[lang].completedLabel}
           </label>
         </div>
 
-        <p style={{ marginTop: 12 }}>{localizedSummary}</p>
+        <p className="chapter-summary">{localizedSummary}</p>
 
-        <div className="badge-row">
+        <ul className="chapter-facts">
+          <li>{ui.domainBadge(metadata.domainNumber, localizedDomainName, metadata.domainWeightPercent)}</li>
           {metadata.examSkills.map((skill) => (
-            <span className="badge" key={skill}>
-              {ui.skillBadge(skill)}
-            </span>
+            <li key={skill}>{ui.skillBadge(skill)}</li>
           ))}
-        </div>
+          <li>{ui.folderBadge(metadata.folderName)}</li>
+        </ul>
+      </header>
+
+      <section className="chapter-section">
+        <h3>{ui.keyTakeawaysHeading}</h3>
+        <ul className="takeaways">
+          {localizedTakeaways.map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
       </section>
 
-      <div className="grid-2">
-        <section className="card">
-          <h3 style={{ marginTop: 0 }}>{ui.keyTakeawaysHeading}</h3>
-          <ul style={{ paddingLeft: 18, marginBottom: 0 }}>
-            {localizedTakeaways.map((item, i) => (
-              <li key={i} style={{ marginBottom: 8, fontSize: "0.9rem" }}>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="card">
-          <h3 style={{ marginTop: 0 }}>{ui.examTrapsHeading}</h3>
-          {localizedTraps.map((trap, i) => (
-            <div className="trap-item" key={i}>
-              <div>
-                <strong>{ui.scenarioLabel}</strong> {trap.scenario}
+      <section className="chapter-section">
+        <h3>{ui.examTrapsHeading}</h3>
+        {localizedTraps.map((trap, i) => (
+          <div className="trap-item" key={i}>
+            <p className="trap-scenario">{trap.scenario}</p>
+            <div className="trap-answers">
+              <div className="trap-answer right">
+                <strong>{ui.rightAnswerLabel}</strong>
+                {trap.rightAnswer}
               </div>
-              <div style={{ marginTop: 4, color: "var(--ok)" }}>
-                <strong>{ui.rightAnswerLabel}</strong> {trap.rightAnswer}
-              </div>
-              <div style={{ marginTop: 4, color: "var(--err)" }}>
-                <strong>{ui.trapLabel}</strong> {trap.trap}
+              <div className="trap-answer wrong">
+                <strong>{ui.trapLabel}</strong>
+                {trap.trap}
               </div>
             </div>
-          ))}
-        </section>
-      </div>
+          </div>
+        ))}
+      </section>
 
       {markdownFiles.length > 0 && activeMdFile && (
-        <section className="card">
-          <div className="md-preview-header">
-            {markdownFiles.length === 1 ? (
-              <span className="badge">{activeMdFile.fileName}</span>
-            ) : (
-              <div className="tabs" style={{ marginBottom: 0 }}>
-                {markdownFiles.map((f) => {
-                  const tabKey = getTabKey(f.fileName);
-                  const isActive = getTabKey(activeMdFile.fileName) === tabKey;
-                  return (
-                    <button
-                      key={f.fileName}
-                      type="button"
-                      className={`tab-btn ${isActive ? "active" : ""}`}
-                      onClick={() => setSelectedMdTabKey(tabKey)}
-                    >
-                      {f.fileName}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-          <MarkdownPreview
-            content={activeMdFile.content}
-            frontmatterLabel={ui.frontmatterLabel}
-          />
+        <section className="chapter-section">
+          {markdownFiles.length > 1 && (
+            <div className="tabs">
+              {markdownFiles.map((f) => {
+                const tabKey = getTabKey(f.fileName);
+                const isActive = getTabKey(activeMdFile.fileName) === tabKey;
+                return (
+                  <button
+                    key={f.fileName}
+                    type="button"
+                    className={`tab-btn ${isActive ? "active" : ""}`}
+                    onClick={() => setSelectedMdTabKey(tabKey)}
+                  >
+                    {f.fileName}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          <MarkdownPreview content={activeMdFile.content} frontmatterLabel={ui.frontmatterLabel} />
         </section>
       )}
 
-      <section className="card">
-        <h3 style={{ marginTop: 0 }}>{ui.filesHeading(visibleFiles.length)}</h3>
+      <section className="chapter-section">
+        <h3>{ui.filesHeading(visibleFiles.length)}</h3>
         <div className="tabs">
           {visibleFiles.map((f) => {
             const tabKey = getTabKey(f.fileName);
@@ -293,138 +278,128 @@ export function ChapterLab({
         {activeFile && <pre className="code-viewer">{activeFile.content}</pre>}
       </section>
 
-      <section className="card">
-        <h3 style={{ marginTop: 0 }}>{ui.runnerHeading}</h3>
+      <section className="chapter-section">
+        <h3>{ui.runnerHeading}</h3>
+        <div className="runner">
+          <ApiKeyBanner lang={lang} status={apiKeyStatus} />
 
-        <div className="runner-controls">
-          <textarea
-            className="prompt-box"
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            placeholder={ui.promptPlaceholder}
-          />
+          <div className="runner-controls">
+            <textarea
+              className="prompt-box"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder={ui.promptPlaceholder}
+              aria-label={ui.promptPlaceholder}
+            />
 
-          {Object.keys(options).length > 0 && (
-            <div className="options-row">
-              {Object.entries(options).map(([k, v]) => (
-                <label className="opt-field" key={k}>
-                  <span>{k}</span>
-                  <input
-                    value={v}
-                    onChange={(e) => setOptions((prev) => ({ ...prev, [k]: e.target.value }))}
-                  />
-                </label>
-              ))}
-            </div>
-          )}
-
-          <div className="actions-bar">
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.88rem" }}>
-              <input
-                type="checkbox"
-                checked={dryRun}
-                onChange={(e) => setDryRun(e.target.checked)}
-              />
-              {ui.dryRunLabel}
-            </label>
-
-            <button type="button" className="primary-btn" disabled={running} onClick={handleRun}>
-              {running ? ui.runningBtn : dryRun ? ui.runDryRunBtn : ui.runLiveBtn}
-            </button>
-
-            {metadata.supportsStreaming && (
-              <button type="button" className="secondary-btn" disabled={running} onClick={handleStream}>
-                {ui.streamBtn}
-              </button>
-            )}
-          </div>
-        </div>
-
-        {runError && (
-          <div className="banner warn" style={{ marginTop: 14, marginBottom: 0 }}>
-            <div>
-              <strong>{ui.errorLabel}</strong> {runError}
-            </div>
-          </div>
-        )}
-
-        {streamText && (
-          <div style={{ marginTop: 16 }}>
-            <h4>{ui.streamOutputHeading(streamEvents.length)}</h4>
-            <pre className="output-pre">{streamText}</pre>
-          </div>
-        )}
-
-        {runResult && (
-          <div style={{ marginTop: 16 }}>
-            <div className="badge-row" style={{ marginBottom: 10 }}>
-              <span className="badge accent">
-                {runResult.executedLive ? ui.executedLiveBadge : ui.executedDryRunBadge}
-              </span>
-              {runResult.metrics && (
-                <span className="badge">RequestId: {runResult.metrics.requestId ?? "n/a"}</span>
-              )}
-            </div>
-
-            <ul className="step-list">
-              {runResult.steps.map((s, idx) => (
-                <li className="step-item" key={idx}>
-                  <span className={`step-status ${s.status}`}>{s.status}</span>
-                  <div>
-                    <strong>{s.name}:</strong> {s.detail}
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            {runResult.metrics && (
-              <div className="metrics-grid">
-                <div className="metric-box">
-                  <span>{ui.metrics.model}</span>
-                  <strong>{runResult.metrics.model}</strong>
-                </div>
-                <div className="metric-box">
-                  <span>{ui.metrics.inputTokens}</span>
-                  <strong>{runResult.metrics.inputTokens}</strong>
-                </div>
-                <div className="metric-box">
-                  <span>{ui.metrics.outputTokens}</span>
-                  <strong>{runResult.metrics.outputTokens}</strong>
-                </div>
-                <div className="metric-box">
-                  <span>{ui.metrics.cacheRead}</span>
-                  <strong>{runResult.metrics.cacheReadInputTokens}</strong>
-                </div>
-                <div className="metric-box">
-                  <span>{ui.metrics.stopReason}</span>
-                  <strong>{runResult.metrics.stopReason}</strong>
-                </div>
-                <div className="metric-box">
-                  <span>{ui.metrics.latency}</span>
-                  <strong>{runResult.metrics.latencyMs} ms</strong>
-                </div>
-                <div className="metric-box">
-                  <span>{ui.metrics.estimatedCost}</span>
-                  <strong>${runResult.metrics.estimatedCostUsd.toFixed(6)}</strong>
-                </div>
+            {Object.keys(options).length > 0 && (
+              <div className="options-row">
+                {Object.entries(options).map(([k, v]) => (
+                  <label className="opt-field" key={k}>
+                    <span>{k}</span>
+                    <input
+                      value={v}
+                      onChange={(e) => setOptions((prev) => ({ ...prev, [k]: e.target.value }))}
+                    />
+                  </label>
+                ))}
               </div>
             )}
 
-            <h4 style={{ marginBottom: 6 }}>{ui.responseHeading}</h4>
-            <pre className="output-pre">{runResult.output}</pre>
+            <div className="actions-bar">
+              <label className="dry-run">
+                <input type="checkbox" checked={dryRun} onChange={(e) => setDryRun(e.target.checked)} />
+                {ui.dryRunLabel}
+              </label>
 
-            {runResult.data !== undefined && runResult.data !== null && (
-              <details style={{ marginTop: 10 }}>
-                <summary style={{ cursor: "pointer", fontSize: "0.85rem", color: "var(--muted)" }}>
-                  {ui.structuredDataSummary}
-                </summary>
-                <pre className="code-viewer" style={{ marginTop: 8 }}>
-                  {JSON.stringify(runResult.data, null, 2)}
-                </pre>
-              </details>
-            )}
+              <button type="button" className="primary-btn" disabled={running} onClick={handleRun}>
+                {running ? ui.runningBtn : dryRun ? ui.runDryRunBtn : ui.runLiveBtn}
+              </button>
+
+              {metadata.supportsStreaming && (
+                <button type="button" className="secondary-btn" disabled={running} onClick={handleStream}>
+                  {ui.streamBtn}
+                </button>
+              )}
+            </div>
           </div>
-        )}
+
+          {runError && (
+            <div className="banner error" role="alert">
+              <strong>{ui.errorLabel}</strong> {runError}
+            </div>
+          )}
+
+          {streamText && (
+            <div className="run-result">
+              <h4>{ui.streamOutputHeading(streamEvents.length)}</h4>
+              <pre className="output-pre">{streamText}</pre>
+            </div>
+          )}
+
+          {runResult && (
+            <div className="run-result">
+              <p className="run-status">
+                {runResult.executedLive ? ui.executedLiveBadge : ui.executedDryRunBadge}
+                {runResult.metrics && <span>RequestId: {runResult.metrics.requestId ?? "n/a"}</span>}
+              </p>
+
+              <ul className="step-list">
+                {runResult.steps.map((s, idx) => (
+                  <li className="step-item" key={idx}>
+                    <span className={`step-status ${s.status}`}>{s.status}</span>
+                    <div>
+                      <strong>{s.name}:</strong> {s.detail}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              {runResult.metrics && (
+                <div className="metrics-grid">
+                  <div className="metric-box">
+                    <span>{ui.metrics.model}</span>
+                    <strong>{runResult.metrics.model}</strong>
+                  </div>
+                  <div className="metric-box">
+                    <span>{ui.metrics.inputTokens}</span>
+                    <strong>{runResult.metrics.inputTokens}</strong>
+                  </div>
+                  <div className="metric-box">
+                    <span>{ui.metrics.outputTokens}</span>
+                    <strong>{runResult.metrics.outputTokens}</strong>
+                  </div>
+                  <div className="metric-box">
+                    <span>{ui.metrics.cacheRead}</span>
+                    <strong>{runResult.metrics.cacheReadInputTokens}</strong>
+                  </div>
+                  <div className="metric-box">
+                    <span>{ui.metrics.stopReason}</span>
+                    <strong>{runResult.metrics.stopReason}</strong>
+                  </div>
+                  <div className="metric-box">
+                    <span>{ui.metrics.latency}</span>
+                    <strong>{runResult.metrics.latencyMs} ms</strong>
+                  </div>
+                  <div className="metric-box">
+                    <span>{ui.metrics.estimatedCost}</span>
+                    <strong>${runResult.metrics.estimatedCostUsd.toFixed(6)}</strong>
+                  </div>
+                </div>
+              )}
+
+              <h4>{ui.responseHeading}</h4>
+              <pre className="output-pre">{runResult.output}</pre>
+
+              {runResult.data !== undefined && runResult.data !== null && (
+                <details className="structured-data">
+                  <summary>{ui.structuredDataSummary}</summary>
+                  <pre className="code-viewer">{JSON.stringify(runResult.data, null, 2)}</pre>
+                </details>
+              )}
+            </div>
+          )}
+        </div>
       </section>
     </div>
   );

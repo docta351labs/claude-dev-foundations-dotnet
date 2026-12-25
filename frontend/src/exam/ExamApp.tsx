@@ -235,13 +235,14 @@ function QuestionView({ t, lang, attempt, onChange, onGoTo, onReview }: Question
           return (
             <label key={option} className={`option ${checked ? "checked" : ""} ${disabled ? "disabled" : ""}`}>
               <input
+                className="visually-hidden"
                 type={multiple ? "checkbox" : "radio"}
                 name={q.id}
                 checked={checked}
                 disabled={disabled}
                 onChange={() => toggle(option)}
               />
-              <span className="letter">{letter(i)}</span>
+              <span className={`bubble ${checked ? "filled" : ""}`}>{letter(i)}</span>
               <span>
                 <Rich text={q[lang].options[option]} />
               </span>
@@ -291,9 +292,9 @@ function Review({ t, attempt, onGoTo, onSubmit }: ReviewProps) {
       <p className={missing ? "warning" : ""}>{missing ? t.incompleteWarning(missing) : t.allAnswered}</p>
 
       <div className="legend">
-        <span><i className="cell answered" />{t.stateAnswered}</span>
-        <span><i className="cell" />{t.stateIncomplete}</span>
-        <span><i className="cell flagged" />{t.stateFlagged}</span>
+        <span><i className="bubble filled" />{t.stateAnswered}</span>
+        <span><i className="bubble" />{t.stateIncomplete}</span>
+        <span><i className="bubble flagged" />{t.stateFlagged}</span>
       </div>
       <div className="grid">
         {order.map((id, i) => {
@@ -304,7 +305,7 @@ function Review({ t, attempt, onGoTo, onSubmit }: ReviewProps) {
             <button
               key={id}
               type="button"
-              className={`cell ${done ? "answered" : ""} ${flagged ? "flagged" : ""}`}
+              className={`bubble ${done ? "filled" : ""} ${flagged ? "flagged" : ""}`}
               aria-label={`${t.question(i + 1, order.length)}: ${states.join(", ")}`}
               onClick={() => onGoTo(i)}
             >
@@ -433,10 +434,10 @@ function Correction({ t, lang, attempt, q, n, ok }: CorrectionProps) {
           const tags = [right && t.correctAnswer, mine && t.yourAnswer].filter(Boolean);
           return (
             <li key={option} className={right ? "is-right" : mine ? "is-wrong" : ""}>
-              <span className="letter">{letter(i)}</span>
+              <span className={`bubble ${mine ? "filled" : ""}`}>{letter(i)}</span>
               <span>
                 <Rich text={q[lang].options[option]} />
-                {tags.length > 0 && <em>{tags.join(" · ")}</em>}
+                {tags.length > 0 && <em>{tags.join(", ")}</em>}
               </span>
             </li>
           );

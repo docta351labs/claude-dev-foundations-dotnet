@@ -29,6 +29,9 @@ export interface UiStrings {
   practiceExam: string;
   completedLabel: string;
   completedCount: (done: number, total: number) => string;
+  weightCovered: (percent: number) => string;
+  showChapters: string;
+  hideChapters: string;
   searchPlaceholder: string;
   languageToggleLabel: string;
   domainShortPrefix: string;
@@ -53,7 +56,6 @@ export interface UiStrings {
     skillBadge: (skill: string) => string;
     keyTakeawaysHeading: string;
     examTrapsHeading: string;
-    scenarioLabel: string;
     rightAnswerLabel: string;
     trapLabel: string;
     markdownPreviewHeading: string;
@@ -86,11 +88,14 @@ export interface UiStrings {
 
 export const UI_TEXT: Record<Language, UiStrings> = {
   es: {
-    pageTitle: "ClaudeCert-Dev · Laboratorio CCDV-F (.NET 8 + Anthropic C# SDK)",
-    sidebarSubtitle: "25 capítulos · 8 dominios · C# SDK + .NET 8",
-    practiceExam: "Simulacro de examen (70 preguntas)",
+    pageTitle: "ClaudeCert-Dev: laboratorio CCDV-F",
+    sidebarSubtitle: "Laboratorio en C# para el examen CCDV-F",
+    practiceExam: "Hacer el simulacro de examen",
     completedLabel: "Completado",
     completedCount: (done, total) => `${done} de ${total} capítulos completados`,
+    weightCovered: (percent) => `Cubres el ${percent} % del peso del examen`,
+    showChapters: "Ver capítulos",
+    hideChapters: "Ocultar capítulos",
     searchPlaceholder: "Buscar capítulo, skill o concepto...",
     languageToggleLabel: "Seleccionar idioma",
     domainShortPrefix: "D",
@@ -113,15 +118,14 @@ export const UI_TEXT: Record<Language, UiStrings> = {
       domainBadge: (domainNum, domainName, weight) => `Dominio ${domainNum}: ${domainName} (${weight}%)`,
       folderBadge: (folder) => `Carpeta: chapters/${folder}`,
       skillBadge: (skill) => `Skill ${skill}`,
-      keyTakeawaysHeading: "Puntos Clave de Examen",
-      examTrapsHeading: "Trampas Frecuentes (Exam Traps)",
-      scenarioLabel: "Escenario:",
-      rightAnswerLabel: "Respuesta correcta:",
-      trapLabel: "Trampa:",
+      keyTakeawaysHeading: "Puntos clave para el examen",
+      examTrapsHeading: "Trampas frecuentes",
+      rightAnswerLabel: "Respuesta correcta",
+      trapLabel: "Trampa",
       markdownPreviewHeading: "Vista Previa Markdown",
       frontmatterLabel: "Metadatos (YAML Frontmatter)",
-      filesHeading: (count) => `Archivos del Capítulo (${count})`,
-      runnerHeading: "Ejecutor Interactivo (.NET 8 + Anthropic C# SDK)",
+      filesHeading: (count) => `Archivos del capítulo (${count})`,
+      runnerHeading: "Ejecuta el ejemplo",
       promptPlaceholder: "Escribe el prompt para este capítulo...",
       dryRunLabel: "Modo Dry-Run (simulación offline sin API Key ni coste)",
       runningBtn: "Ejecutando...",
@@ -130,8 +134,8 @@ export const UI_TEXT: Record<Language, UiStrings> = {
       streamBtn: "Probar Streaming SSE",
       errorLabel: "Error:",
       streamOutputHeading: (count) => `Salida Streaming SSE (${count} eventos)`,
-      executedLiveBadge: "EJECUTADO LIVE",
-      executedDryRunBadge: "SIMULADO DRY-RUN",
+      executedLiveBadge: "Ejecutado en vivo",
+      executedDryRunBadge: "Simulado (dry-run)",
       metrics: {
         model: "Modelo",
         inputTokens: "Tokens Entrada",
@@ -146,11 +150,14 @@ export const UI_TEXT: Record<Language, UiStrings> = {
     }
   },
   en: {
-    pageTitle: "ClaudeCert-Dev · CCDV-F Lab (.NET 8 + Anthropic C# SDK)",
-    sidebarSubtitle: "25 chapters · 8 domains · C# SDK + .NET 8",
-    practiceExam: "Practice exam (70 questions)",
+    pageTitle: "ClaudeCert-Dev: CCDV-F lab",
+    sidebarSubtitle: "C# lab for the CCDV-F exam",
+    practiceExam: "Take the practice exam",
     completedLabel: "Completed",
     completedCount: (done, total) => `${done} of ${total} chapters completed`,
+    weightCovered: (percent) => `You have covered ${percent}% of the exam weight`,
+    showChapters: "Show chapters",
+    hideChapters: "Hide chapters",
     searchPlaceholder: "Search chapter, skill, or concept...",
     languageToggleLabel: "Select language",
     domainShortPrefix: "D",
@@ -173,15 +180,14 @@ export const UI_TEXT: Record<Language, UiStrings> = {
       domainBadge: (domainNum, domainName, weight) => `Domain ${domainNum}: ${domainName} (${weight}%)`,
       folderBadge: (folder) => `Folder: chapters/${folder}`,
       skillBadge: (skill) => `Skill ${skill}`,
-      keyTakeawaysHeading: "Key Exam Takeaways",
-      examTrapsHeading: "Common Exam Traps",
-      scenarioLabel: "Scenario:",
-      rightAnswerLabel: "Right answer:",
-      trapLabel: "Trap:",
+      keyTakeawaysHeading: "Key points for the exam",
+      examTrapsHeading: "Common traps",
+      rightAnswerLabel: "Right answer",
+      trapLabel: "Trap",
       markdownPreviewHeading: "Markdown Preview",
       frontmatterLabel: "Metadata (YAML Frontmatter)",
-      filesHeading: (count) => `Chapter Files (${count})`,
-      runnerHeading: "Interactive Runner (.NET 8 + Anthropic C# SDK)",
+      filesHeading: (count) => `Chapter files (${count})`,
+      runnerHeading: "Run the example",
       promptPlaceholder: "Enter a prompt for this chapter...",
       dryRunLabel: "Dry-Run Mode (offline simulation with no API Key or cost)",
       runningBtn: "Running...",
@@ -190,8 +196,8 @@ export const UI_TEXT: Record<Language, UiStrings> = {
       streamBtn: "Test SSE Streaming",
       errorLabel: "Error:",
       streamOutputHeading: (count) => `SSE Streaming Output (${count} events)`,
-      executedLiveBadge: "EXECUTED LIVE",
-      executedDryRunBadge: "SIMULATED DRY-RUN",
+      executedLiveBadge: "Ran live",
+      executedDryRunBadge: "Simulated (dry-run)",
       metrics: {
         model: "Model",
         inputTokens: "Input Tokens",

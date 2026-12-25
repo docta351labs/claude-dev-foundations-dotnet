@@ -28,7 +28,7 @@ const es = {
   review: "Revisar y entregar",
   reviewTitle: "Revisión antes de entregar",
   reviewSummary: (answered: number, total: number, flagged: number) =>
-    `${answered} de ${total} contestadas · ${flagged} marcadas`,
+    `${answered} de ${total} contestadas, ${flagged} marcadas`,
   incompleteWarning: (n: number) =>
     n === 1 ? "Queda 1 pregunta sin completar." : `Quedan ${n} preguntas sin completar.`,
   allAnswered: "Has contestado todas las preguntas.",
@@ -87,7 +87,7 @@ const en: typeof es = {
   review: "Review and submit",
   reviewTitle: "Review before submitting",
   reviewSummary: (answered, total, flagged) =>
-    `${answered} of ${total} answered · ${flagged} flagged`,
+    `${answered} of ${total} answered, ${flagged} flagged`,
   incompleteWarning: (n) =>
     n === 1 ? "1 question is still incomplete." : `${n} questions are still incomplete.`,
   allAnswered: "You have answered every question.",
