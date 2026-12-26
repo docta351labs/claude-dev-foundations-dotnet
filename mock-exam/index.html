@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDV-F mock exam</title>
+<meta name="claude:search" content="Practice exam for the Claude Certified Developer - Foundations certification: 53 questions in eight domains. Study mode grades each answer at once, explains every option and lists key concepts; exam mode runs 120 minutes and grades at the end. Tracks right and wrong answers per domain and retries missed questions. Looks like a green printed answer sheet with fill-in bubbles. Also called a quiz, test simulator or question bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <strong>CCDV-F mock exam</strong>
+    <nav id="tabs" aria-label="Sections">
+      <button type="button" id="tab-exam" data-view="exam">Exam</button>
+      <button type="button" id="tab-progress" data-view="progress">Progress</button>
+      <button type="button" id="tab-concepts" data-view="concepts">Key concepts</button>
+    </nav>
+    <span id="tally"></span>
+    <span id="clock" role="timer" aria-label="Time remaining" hidden></span>
+  </div>
+</header>
+<div id="conflict" hidden>
+  <p>There is newer progress saved from another session.</p>
+  <button type="button" id="use-remote">Load it</button>
+  <button type="button" id="keep-local">Keep what is on screen</button>
+</div>
+<main id="main"></main>
+<footer>
+  <p>Unofficial practice questions by <a href="https://www.linkedin.com/in/purcellmatthew">Matthew Purcell</a>, written from the public exam guide. The explanations and key concepts were written separately and checked against Anthropic's documentation in December 2026.</p>
+  <p id="saved" aria-live="polite"></p>
+</footer>
+<script src="questions.js"></script>
+<script src="notes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

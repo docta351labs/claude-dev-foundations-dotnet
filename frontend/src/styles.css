@@ -112,6 +112,14 @@ body {
   background: var(--graphite);
 }
 
+.exam-link.secondary {
+  margin-top: -4px;
+  padding: 8.5px 12px;
+  border: 1.5px solid var(--print);
+  color: inherit;
+  background: var(--paper);
+}
+
 .exam-link:hover {
   text-decoration: underline;
 }

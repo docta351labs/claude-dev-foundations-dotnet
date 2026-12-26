@@ -27,6 +27,7 @@ export interface UiStrings {
   pageTitle: string;
   sidebarSubtitle: string;
   practiceExam: string;
+  mockExam: string;
   completedLabel: string;
   completedCount: (done: number, total: number) => string;
   weightCovered: (percent: number) => string;
@@ -91,6 +92,7 @@ export const UI_TEXT: Record<Language, UiStrings> = {
     pageTitle: "ClaudeCert-Dev: laboratorio CCDV-F",
     sidebarSubtitle: "Laboratorio en C# para el examen CCDV-F",
     practiceExam: "Hacer el simulacro de examen",
+    mockExam: "Examen de 53 preguntas (en inglés)",
     completedLabel: "Completado",
     completedCount: (done, total) => `${done} de ${total} capítulos completados`,
     weightCovered: (percent) => `Cubres el ${percent} % del peso del examen`,
@@ -153,6 +155,7 @@ export const UI_TEXT: Record<Language, UiStrings> = {
     pageTitle: "ClaudeCert-Dev: CCDV-F lab",
     sidebarSubtitle: "C# lab for the CCDV-F exam",
     practiceExam: "Take the practice exam",
+    mockExam: "53-question mock exam",
     completedLabel: "Completed",
     completedCount: (done, total) => `${done} of ${total} chapters completed`,
     weightCovered: (percent) => `You have covered ${percent}% of the exam weight`,

@@ -89,6 +89,11 @@ export function Sidebar({
       <a className="exam-link" href="/exam.html">
         {ui.practiceExam}
       </a>
+      {__HAS_MOCK_EXAM__ && (
+        <a className="exam-link secondary" href="/mock-exam/">
+          {ui.mockExam}
+        </a>
+      )}
 
       <button
         type="button"
